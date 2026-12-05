@@ -159,6 +159,16 @@ a{color:inherit}a:hover{color:#fff}
 .sgal.mosaic .gi:first-child{grid-column:1/-1}
 .sclose{display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding:56px 0 8px;border-top:1px solid rgba(255,255,255,0.08)}
 .sclose p{margin:0;max-width:34ch;font-family:'Unbounded',sans-serif;font-size:clamp(22px,2.8vw,34px);line-height:1.25;color:#fff;text-wrap:balance}
+.sgal.wide .gi img{aspect-ratio:21/9;object-fit:cover;object-position:50% 30%}
+.sgal.circles{grid-template-columns:repeat(2,minmax(0,360px));justify-content:center;gap:48px}
+.gi.round{border:0;background:transparent;border-radius:50%;aspect-ratio:1}
+.gi.round img{border-radius:50%}
+.sgal.logo{grid-template-columns:1fr}
+.gi.plain{background:#fff;border:0;display:flex;align-items:center;justify-content:center;padding:clamp(24px,5vw,64px)}
+.gi.plain img{max-width:640px;margin:0 auto}
+.sgal.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gi.card{border:0;border-radius:22px}
+@media (max-width:600px){.sgal.circles{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.sgal.three{grid-template-columns:1fr 1fr 1fr;gap:8px}.gi.card{border-radius:12px}}
 @media (max-width:900px){.sec{grid-template-columns:1fr;gap:20px;padding-top:40px}.shead{position:static}.smeta{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.ssw,.sgal.two,.sgal.mosaic,.snotes{grid-template-columns:1fr}.sbody p{font-size:17px}.smeta{gap:16px}}
 </style>
@@ -257,10 +267,10 @@ a{color:inherit}a:hover{color:#fff}
 <sc-if value="{{sx.hasNotes}}" hint-placeholder-val="{{ false }}"><ol class="snotes"><sc-for list="{{sx.notes}}" as="nt" hint-placeholder-count="4"><li><span class="mono" style="color: {{accent}}">{{nt.n}}</span><div><strong>{{nt.t}}</strong><span>{{nt.d}}</span></div></li></sc-for></ol></sc-if>
 </div>
 <sc-if value="{{sx.hasSw}}" hint-placeholder-val="{{ false }}"><div class="ssw"><sc-for list="{{sx.sw}}" as="w" hint-placeholder-count="2"><div class="swc"><div class="swb" style="{{w.style}}"><span class="mono">{{w.hex}}</span></div><strong>{{w.name}}</strong><span class="swr">{{w.role}}</span><p>{{w.text}}</p></div></sc-for></div></sc-if>
-<sc-if value="{{sx.hasImgs}}" hint-placeholder-val="{{ false }}"><div class="{{sx.gridCls}}"><sc-for list="{{sx.imgs}}" as="im" hint-placeholder-count="2"><button type="button" class="gi" onClick="{{im.open}}" aria-label="Ampliar imagem"><img src="{{im.src}}" alt="{{im.alt}}" loading="lazy" decoding="async"></button></sc-for></div></sc-if>
+<sc-if value="{{sx.hasImgs}}" hint-placeholder-val="{{ false }}"><div class="{{sx.gridCls}}"><sc-for list="{{sx.imgs}}" as="im" hint-placeholder-count="2"><button type="button" class="{{im.cls}}" onClick="{{im.open}}" aria-label="Ampliar imagem"><img src="{{im.src}}" alt="{{im.alt}}" loading="lazy" decoding="async"></button></sc-for></div></sc-if>
 </section>
 </sc-for>
-<sc-if value="{{story.hasClose}}" hint-placeholder-val="{{ true }}"><section class="sclose"><span class="mono snum" style="color: {{accent}}">{{story.closeTitle}}</span><p>{{story.closeText}}</p><button type="button" class="btn ghost" onClick="{{openAll}}">Ver todas as {{o.count}} peças do projeto</button></section></sc-if>
+<sc-if value="{{story.hasClose}}" hint-placeholder-val="{{ true }}"><section class="sclose"><span class="mono snum" style="color: {{accent}}">{{story.closeTitle}}</span><p>{{story.closeText}}</p><button type="button" class="btn ghost" onClick="{{openAll}}">Ver as imagens em tela cheia</button></section></sc-if>
 </sc-if>
 <sc-if value="{{noStory}}" hint-placeholder-val="{{ true }}">
 <div class="rise" style="animation-delay: .5s; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; justify-content: space-between">
