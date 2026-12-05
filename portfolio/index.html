@@ -126,7 +126,7 @@ a{color:inherit}a:hover{color:#fff}
 .btn.ghost:hover{color:#fff;border-color:var(--acc);box-shadow:none}
 /* Case em formato de história */
 .slead{display:flex;flex-direction:column;gap:32px;padding-top:8px}
-.slead p{margin:0;max-width:30ch;font-family:'Unbounded',sans-serif;font-size:clamp(24px,3.2vw,40px);line-height:1.2;font-weight:600;color:#fff;text-wrap:balance}
+.slead p{margin:0;max-width:none;font-size:clamp(20px,2vw,26px);line-height:1.5;font-weight:400;color:#fff;text-wrap:pretty}
 .smeta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:0;padding:24px 0;border-top:1px solid rgba(255,255,255,0.12);border-bottom:1px solid rgba(255,255,255,0.12)}
 .smeta div{display:flex;flex-direction:column;gap:8px;min-width:0}
 .smeta dt{font-size:11px;color:#8A90A2}
@@ -169,6 +169,14 @@ a{color:inherit}a:hover{color:#fff}
 .sgal.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .gi.card{border:0;border-radius:22px}
 @media (max-width:600px){.sgal.circles{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.sgal.three{grid-template-columns:1fr 1fr 1fr;gap:8px}.gi.card{border-radius:12px}}
+/* imagem à esquerda, texto ao lado */
+.sec.media-left{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr}
+.sec.media-left .shead{grid-column:2;grid-row:1}
+.sec.media-left .sbody{grid-column:2;grid-row:2}
+.sec.media-left .sgal{grid-column:1;grid-row:1/3;align-self:center}
+.sgal.side{grid-template-columns:1fr;justify-items:center}
+.sgal.side .gi{width:100%;max-width:420px}
+@media (max-width:900px){.sec.media-left{grid-template-columns:1fr;grid-template-rows:none}.sec.media-left .shead,.sec.media-left .sbody,.sec.media-left .sgal{grid-column:1;grid-row:auto}.sec.media-left .sgal{order:3}.sgal.side .gi{max-width:320px}}
 @media (max-width:900px){.sec{grid-template-columns:1fr;gap:20px;padding-top:40px}.shead{position:static}.smeta{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.ssw,.sgal.two,.sgal.mosaic,.snotes{grid-template-columns:1fr}.sbody p{font-size:17px}.smeta{gap:16px}}
 </style>
@@ -259,7 +267,7 @@ a{color:inherit}a:hover{color:#fff}
 <div class="rise slead" style="animation-delay: .5s"><sc-if value="{{story.hasLead}}" hint-placeholder-val="{{ true }}"><p>{{story.lead}}</p></sc-if>
 <dl class="smeta"><sc-for list="{{story.meta}}" as="mt" hint-placeholder-count="4"><div><dt class="mono">{{mt.k}}</dt><dd>{{mt.v}}</dd></div></sc-for></dl></div>
 <sc-for list="{{story.sections}}" as="sx" hint-placeholder-count="3">
-<section class="sec">
+<section class="{{sx.secCls}}">
 <div class="shead"><span class="mono snum" style="color: {{accent}}">{{sx.num}} — {{sx.kicker}}</span><h3 class="stitle">{{sx.title}}</h3></div>
 <div class="sbody">
 <sc-for list="{{sx.text}}" as="tx" hint-placeholder-count="2"><p>{{tx}}</p></sc-for>
