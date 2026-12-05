@@ -193,13 +193,31 @@ a{color:inherit}a:hover{color:#fff}
 .sclose>*:not(.smark){position:relative;z-index:1}
 .smark{position:absolute;z-index:0;right:-8%;top:50%;width:clamp(260px,42vw,560px);transform:translateY(-50%) rotate(-8deg);opacity:.14;pointer-events:none;user-select:none}
 @media (max-width:600px){.sname{gap:14px}.slogo{width:56px;height:56px;border-radius:14px}.smark{right:-30%;opacity:.1}}
+/* apresentação da fonte (type specimen) */
+@font-face{font-family:'Momcake';src:url('/fonts/momcake/momcake-bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Momcake';src:url('/fonts/momcake/momcake-thin.woff2') format('woff2');font-weight:200;font-display:swap}
+.stype{grid-column:1/-1;display:flex;flex-direction:column;gap:clamp(28px,4vw,48px);padding:clamp(24px,5vw,64px);border-radius:28px;background:#EEECE7;color:#969184;font-family:'Momcake','Manrope',sans-serif;overflow:hidden}
+.sthead{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;padding-bottom:20px;border-bottom:1px solid rgba(150,145,132,.35)}
+.stname{font-weight:700;font-size:clamp(36px,6vw,72px);line-height:1;color:var(--tc)}
+.stby{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#7d786c}
+.stws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+.stw{display:flex;flex-direction:column;gap:16px;min-width:0}
+.staa{font-size:clamp(140px,22vw,300px);line-height:.8;color:#969184}
+.stw:first-child .staa{color:var(--tc)}
+.stwl{display:flex;flex-direction:column;gap:6px;font-family:'Manrope',sans-serif}
+.stwl strong{font-size:18px;color:#3f3c35}
+.stwl .mono{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#7d786c}
+.stuse{font-size:clamp(28px,3.6vw,44px);line-height:1;color:#969184;padding-top:16px;border-top:1px solid rgba(150,145,132,.35)}
+.stset{display:flex;flex-direction:column;gap:10px}
+.stset p{margin:0;font-size:clamp(20px,3.2vw,40px);line-height:1.15;letter-spacing:.04em;color:#6f6a5e;overflow-wrap:anywhere}
+@media (max-width:600px){.stws{grid-template-columns:1fr 1fr;gap:16px}.stype{border-radius:18px}}
 @media (max-width:900px){.sec{grid-template-columns:1fr;gap:20px;padding-top:40px}.shead{position:static}.smeta{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.ssw,.sgal.two,.sgal.mosaic,.snotes{grid-template-columns:1fr}.sbody p{font-size:17px}.smeta{gap:16px}}
 </style>
 <script src="/js/site.js?v=202611081203" defer></script>
 <script src="/js/morphdom.min.js?v=202611081203" defer></script>
 <script src="/js/dc.js?v=202611081203" defer></script>
-<script src="/js/pages/portfolio.js?v=202611081203" defer></script>
+<script src="/js/pages/portfolio.js?v=202612051845" defer></script>
 </head>
 <body>
 <template id="dc-template">
@@ -291,6 +309,7 @@ a{color:inherit}a:hover{color:#fff}
 <sc-if value="{{sx.hasNotes}}" hint-placeholder-val="{{ false }}"><ol class="snotes"><sc-for list="{{sx.notes}}" as="nt" hint-placeholder-count="4"><li><span class="mono" style="color: {{accent}}">{{nt.n}}</span><div><strong>{{nt.t}}</strong><span>{{nt.d}}</span></div></li></sc-for></ol></sc-if>
 </div>
 <sc-if value="{{sx.hasSw}}" hint-placeholder-val="{{ false }}"><div class="ssw"><sc-for list="{{sx.sw}}" as="w" hint-placeholder-count="2"><div class="swc"><div class="swb" style="{{w.style}}"><span class="mono">{{w.hex}}</span></div><strong>{{w.name}}</strong><span class="swr">{{w.role}}</span><p>{{w.text}}</p></div></sc-for></div></sc-if>
+<sc-if value="{{sx.hasType}}" hint-placeholder-val="{{ false }}"><div class="stype" style="{{sx.type.style}}"><div class="sthead"><span class="stname">{{sx.type.name}}</span><span class="mono stby">Tipografia · {{sx.type.by}}</span></div><div class="stws"><sc-for list="{{sx.type.weights}}" as="tw" hint-placeholder-count="2"><div class="stw"><span class="staa" style="{{tw.style}}">C</span><div class="stwl"><strong>{{sx.type.name}} {{tw.w}}</strong><span class="mono">Usado no “{{tw.use}}”</span></div><span class="stuse" style="{{tw.style}}">{{tw.use}}</span></div></sc-for></div><div class="stset"><sc-for list="{{sx.type.sets}}" as="ts" hint-placeholder-count="3"><p style="{{ts.style}}">{{ts.t}}</p></sc-for></div></div></sc-if>
 <sc-if value="{{sx.hasImgs}}" hint-placeholder-val="{{ false }}"><div class="{{sx.gridCls}}"><sc-for list="{{sx.imgs}}" as="im" hint-placeholder-count="2"><button type="button" class="{{im.cls}}" onClick="{{im.open}}" aria-label="Ampliar imagem"><img src="{{im.src}}" alt="{{im.alt}}" loading="lazy" decoding="async"></button></sc-for></div></sc-if>
 </section>
 </sc-for>
