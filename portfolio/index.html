@@ -243,7 +243,8 @@ a{color:inherit}a:hover{color:#fff}
 .rv-on .stype[data-rv].is-in .stset p:nth-child(4){transition-delay:.9s}
 .rv-on .sclose[data-rv]{transform:none}
 .smark{transform:translateY(calc(-50% + (var(--mp,.5) - .5) * -120px)) rotate(calc(-14deg + var(--mp,.5) * 12deg))}
-@media (prefers-reduced-motion:reduce){.rv-on [data-rv],.rv-on [data-rv] *{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}.smark{transform:translateY(-50%) rotate(-8deg)}}
+.smark.straight{right:-10%;transform:translateY(calc(-50% + (var(--mp,.5) - .5) * -120px))}
+@media (prefers-reduced-motion:reduce){.rv-on [data-rv],.rv-on [data-rv] *{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}.smark{transform:translateY(-50%) rotate(-8deg)}.smark.straight{transform:translateY(-50%)}}
 .gi.fill img{aspect-ratio:4/3;object-fit:cover}
 .gi.tall img{aspect-ratio:4/5;object-fit:cover;object-position:50% 55%}
 @media (max-width:900px){.sec{grid-template-columns:1fr;gap:20px;padding-top:40px}.shead{position:static}.smeta{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -348,7 +349,7 @@ a{color:inherit}a:hover{color:#fff}
 <sc-if value="{{sx.hasImgs}}" hint-placeholder-val="{{ false }}"><div class="{{sx.gridCls}}"><sc-for list="{{sx.imgs}}" as="im" hint-placeholder-count="2"><button type="button" class="{{im.cls}}" data-rv onClick="{{im.open}}" aria-label="Ampliar imagem"><img src="{{im.src}}" alt="{{im.alt}}" loading="lazy" decoding="async"></button></sc-for></div></sc-if>
 </section>
 </sc-for>
-<sc-if value="{{story.hasClose}}" hint-placeholder-val="{{ true }}"><section class="sclose" data-rv><sc-if value="{{story.hasMark}}" hint-placeholder-val="{{ true }}"><img class="smark" src="{{story.mark}}" alt="" aria-hidden="true"></sc-if><span class="mono snum" style="color: {{accent}}">{{story.closeTitle}}</span><p>{{story.closeText}}</p><button type="button" class="btn ghost" onClick="{{openAll}}">Ver as imagens em tela cheia</button></section></sc-if>
+<sc-if value="{{story.hasClose}}" hint-placeholder-val="{{ true }}"><section class="sclose" data-rv><sc-if value="{{story.hasMark}}" hint-placeholder-val="{{ true }}"><img class="{{story.markCls}}" src="{{story.mark}}" alt="" aria-hidden="true"></sc-if><span class="mono snum" style="color: {{accent}}">{{story.closeTitle}}</span><p>{{story.closeText}}</p><button type="button" class="btn ghost" onClick="{{openAll}}">Ver as imagens em tela cheia</button></section></sc-if>
 </sc-if>
 <sc-if value="{{noStory}}" hint-placeholder-val="{{ true }}">
 <div class="rise" style="animation-delay: .5s; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; justify-content: space-between">
