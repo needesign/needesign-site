@@ -211,6 +211,37 @@ a{color:inherit}a:hover{color:#fff}
 .stset{display:flex;flex-direction:column;gap:10px}
 .stset p{margin:0;font-size:clamp(20px,3.2vw,40px);line-height:1.15;letter-spacing:.04em;color:#6f6a5e;overflow-wrap:anywhere}
 @media (max-width:600px){.stws{grid-template-columns:1fr 1fr;gap:16px}.stype{border-radius:18px}}
+/* efeitos de rolagem (computador, tablet e celular). Só escondem quando o JS liga .rv-on */
+.rv-on [data-rv]{opacity:0;transform:translate3d(0,32px,0);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1),clip-path 1.1s cubic-bezier(.7,0,.2,1);transition-delay:var(--d,0s)}
+.rv-on [data-rv].is-in{opacity:1;transform:none}
+.rv-on .sbody[data-rv]{--d:.12s}
+.rv-on .gi[data-rv]{transform:none;clip-path:inset(14% 0 0 0 round 22px)}
+.rv-on .gi[data-rv] img{transform:scale(1.12);transition:transform 1.4s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.rv-on .gi[data-rv].is-in{clip-path:inset(0 0 0 0 round 22px)}
+.rv-on .gi[data-rv].is-in img{transform:scale(1)}
+.rv-on .gi.round[data-rv]{clip-path:circle(30% at 50% 50%)}
+.rv-on .gi.round[data-rv].is-in{clip-path:circle(50% at 50% 50%)}
+.rv-on .gi.plain[data-rv]{clip-path:inset(0 0 0 0 round 22px);transform:translate3d(0,32px,0)}
+.rv-on .gi.plain[data-rv].is-in{transform:none}
+.rv-on .sgal .gi[data-rv]:nth-child(2){--d:.12s}
+.rv-on .sgal .gi[data-rv]:nth-child(3){--d:.24s}
+.rv-on .sgal .gi[data-rv]:nth-child(4){--d:.12s}
+.rv-on .sgal .gi[data-rv]:nth-child(5){--d:.24s}
+.rv-on .swc[data-rv]{transform:none}
+.rv-on .swc[data-rv] .swb{transform:scaleY(.25);transform-origin:50% 100%;transition:transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.rv-on .swc[data-rv].is-in .swb{transform:none}
+.rv-on .swc[data-rv]:nth-child(2){--d:.18s}
+.rv-on .stype[data-rv] .stw,.rv-on .stype[data-rv] .stset p{opacity:0;transform:translate3d(0,24px,0);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv-on .stype[data-rv].is-in .stw,.rv-on .stype[data-rv].is-in .stset p{opacity:1;transform:none}
+.rv-on .stype[data-rv].is-in .stw:nth-child(1){transition-delay:.25s}
+.rv-on .stype[data-rv].is-in .stw:nth-child(2){transition-delay:.45s}
+.rv-on .stype[data-rv].is-in .stset p:nth-child(1){transition-delay:.6s}
+.rv-on .stype[data-rv].is-in .stset p:nth-child(2){transition-delay:.7s}
+.rv-on .stype[data-rv].is-in .stset p:nth-child(3){transition-delay:.8s}
+.rv-on .stype[data-rv].is-in .stset p:nth-child(4){transition-delay:.9s}
+.rv-on .sclose[data-rv]{transform:none}
+.smark{transform:translateY(calc(-50% + (var(--mp,.5) - .5) * -120px)) rotate(calc(-14deg + var(--mp,.5) * 12deg))}
+@media (prefers-reduced-motion:reduce){.rv-on [data-rv],.rv-on [data-rv] *{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}.smark{transform:translateY(-50%) rotate(-8deg)}}
 @media (max-width:900px){.sec{grid-template-columns:1fr;gap:20px;padding-top:40px}.shead{position:static}.smeta{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.ssw,.sgal.two,.sgal.mosaic,.snotes{grid-template-columns:1fr}.sbody p{font-size:17px}.smeta{gap:16px}}
 </style>
@@ -302,18 +333,18 @@ a{color:inherit}a:hover{color:#fff}
 <dl class="smeta"><sc-for list="{{story.meta}}" as="mt" hint-placeholder-count="4"><div><dt class="mono">{{mt.k}}</dt><dd>{{mt.v}}</dd></div></sc-for></dl></div>
 <sc-for list="{{story.sections}}" as="sx" hint-placeholder-count="3">
 <section class="{{sx.secCls}}">
-<div class="shead"><span class="mono snum" style="color: {{accent}}">{{sx.num}} — {{sx.kicker}}</span><h3 class="stitle">{{sx.title}}</h3></div>
-<div class="sbody">
+<div class="shead" data-rv><span class="mono snum" style="color: {{accent}}">{{sx.num}} — {{sx.kicker}}</span><h3 class="stitle">{{sx.title}}</h3></div>
+<div class="sbody" data-rv>
 <sc-for list="{{sx.text}}" as="tx" hint-placeholder-count="2"><p>{{tx}}</p></sc-for>
 <sc-if value="{{sx.hasChips}}" hint-placeholder-val="{{ false }}"><ul class="schips" aria-label="Atributos"><sc-for list="{{sx.chips}}" as="ch" hint-placeholder-count="6"><li>{{ch}}</li></sc-for></ul></sc-if>
 <sc-if value="{{sx.hasNotes}}" hint-placeholder-val="{{ false }}"><ol class="snotes"><sc-for list="{{sx.notes}}" as="nt" hint-placeholder-count="4"><li><span class="mono" style="color: {{accent}}">{{nt.n}}</span><div><strong>{{nt.t}}</strong><span>{{nt.d}}</span></div></li></sc-for></ol></sc-if>
 </div>
-<sc-if value="{{sx.hasSw}}" hint-placeholder-val="{{ false }}"><div class="ssw"><sc-for list="{{sx.sw}}" as="w" hint-placeholder-count="2"><div class="swc"><div class="swb" style="{{w.style}}"><span class="mono">{{w.hex}}</span></div><strong>{{w.name}}</strong><span class="swr">{{w.role}}</span><p>{{w.text}}</p></div></sc-for></div></sc-if>
-<sc-if value="{{sx.hasType}}" hint-placeholder-val="{{ false }}"><div class="stype" style="{{sx.type.style}}"><div class="sthead"><span class="stname">{{sx.type.name}}</span><span class="mono stby">Tipografia · {{sx.type.by}}</span></div><div class="stws"><sc-for list="{{sx.type.weights}}" as="tw" hint-placeholder-count="2"><div class="stw"><span class="staa" style="{{tw.style}}">C</span><div class="stwl"><strong>{{sx.type.name}} {{tw.w}}</strong><span class="mono">Usado no “{{tw.use}}”</span></div><span class="stuse" style="{{tw.style}}">{{tw.use}}</span></div></sc-for></div><div class="stset"><sc-for list="{{sx.type.sets}}" as="ts" hint-placeholder-count="3"><p style="{{ts.style}}">{{ts.t}}</p></sc-for></div></div></sc-if>
-<sc-if value="{{sx.hasImgs}}" hint-placeholder-val="{{ false }}"><div class="{{sx.gridCls}}"><sc-for list="{{sx.imgs}}" as="im" hint-placeholder-count="2"><button type="button" class="{{im.cls}}" onClick="{{im.open}}" aria-label="Ampliar imagem"><img src="{{im.src}}" alt="{{im.alt}}" loading="lazy" decoding="async"></button></sc-for></div></sc-if>
+<sc-if value="{{sx.hasSw}}" hint-placeholder-val="{{ false }}"><div class="ssw"><sc-for list="{{sx.sw}}" as="w" hint-placeholder-count="2"><div class="swc" data-rv><div class="swb" style="{{w.style}}"><span class="mono">{{w.hex}}</span></div><strong>{{w.name}}</strong><span class="swr">{{w.role}}</span><p>{{w.text}}</p></div></sc-for></div></sc-if>
+<sc-if value="{{sx.hasType}}" hint-placeholder-val="{{ false }}"><div class="stype" data-rv style="{{sx.type.style}}"><div class="sthead"><span class="stname">{{sx.type.name}}</span><span class="mono stby">Tipografia · {{sx.type.by}}</span></div><div class="stws"><sc-for list="{{sx.type.weights}}" as="tw" hint-placeholder-count="2"><div class="stw"><span class="staa" style="{{tw.style}}">C</span><div class="stwl"><strong>{{sx.type.name}} {{tw.w}}</strong><span class="mono">Usado no “{{tw.use}}”</span></div><span class="stuse" style="{{tw.style}}">{{tw.use}}</span></div></sc-for></div><div class="stset"><sc-for list="{{sx.type.sets}}" as="ts" hint-placeholder-count="3"><p style="{{ts.style}}">{{ts.t}}</p></sc-for></div></div></sc-if>
+<sc-if value="{{sx.hasImgs}}" hint-placeholder-val="{{ false }}"><div class="{{sx.gridCls}}"><sc-for list="{{sx.imgs}}" as="im" hint-placeholder-count="2"><button type="button" class="{{im.cls}}" data-rv onClick="{{im.open}}" aria-label="Ampliar imagem"><img src="{{im.src}}" alt="{{im.alt}}" loading="lazy" decoding="async"></button></sc-for></div></sc-if>
 </section>
 </sc-for>
-<sc-if value="{{story.hasClose}}" hint-placeholder-val="{{ true }}"><section class="sclose"><sc-if value="{{story.hasMark}}" hint-placeholder-val="{{ true }}"><img class="smark" src="{{story.mark}}" alt="" aria-hidden="true"></sc-if><span class="mono snum" style="color: {{accent}}">{{story.closeTitle}}</span><p>{{story.closeText}}</p><button type="button" class="btn ghost" onClick="{{openAll}}">Ver as imagens em tela cheia</button></section></sc-if>
+<sc-if value="{{story.hasClose}}" hint-placeholder-val="{{ true }}"><section class="sclose" data-rv><sc-if value="{{story.hasMark}}" hint-placeholder-val="{{ true }}"><img class="smark" src="{{story.mark}}" alt="" aria-hidden="true"></sc-if><span class="mono snum" style="color: {{accent}}">{{story.closeTitle}}</span><p>{{story.closeText}}</p><button type="button" class="btn ghost" onClick="{{openAll}}">Ver as imagens em tela cheia</button></section></sc-if>
 </sc-if>
 <sc-if value="{{noStory}}" hint-placeholder-val="{{ true }}">
 <div class="rise" style="animation-delay: .5s; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; justify-content: space-between">

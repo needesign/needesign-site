@@ -25,6 +25,25 @@ _lbGo(d) {
 const st = this.state || {}; const c = CASES.find((x) => x.id === st.open); if (!c || st.lb == null) return;
 const g = galOf(c); this.setState({ lb: (st.lb + d + g.length) % g.length });
 }
+_rv() {
+const ov = document.querySelector('.ov');
+if (!ov) { if (this._io) { this._io.disconnect(); this._io = null; } this._rvKey = null; return; }
+const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (reduce || !('IntersectionObserver' in window)) { ov.classList.remove('rv-on'); return; }
+const key = (this.state || {}).open;
+if (this._rvKey !== key || !this._io) {
+this._rvKey = key; this._seen = new Set(); if (this._io) this._io.disconnect();
+this._io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); this._seen.add(e.target.dataset.rvi); this._io.unobserve(e.target); } }), { root: ov, rootMargin: '0px 0px -6% 0px', threshold: 0 });
+}
+ov.classList.add('rv-on');
+ov.querySelectorAll('[data-rv]').forEach((el, i) => { el.dataset.rvi = String(i); if (this._seen.has(String(i))) el.classList.add('is-in'); else this._io.observe(el); });
+if (!ov._par) {
+ov._par = true; let tk = false;
+const run = () => { tk = false; const mk = ov.querySelector('.smark'); if (!mk) return; const sc = mk.parentElement.getBoundingClientRect(); const vh = window.innerHeight || 800; const p = Math.min(1, Math.max(0, (vh - sc.top) / (vh + sc.height))); mk.style.setProperty('--mp', p.toFixed(3)); };
+ov.addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(run); } }, { passive: true });
+run();
+}
+}
 componentDidUpdate(prevProps, prevState) {
 const st = this.state || {};
 if (st.lb != null) { const c = CASES.find((x) => x.id === st.open); const g = galOf(c); [1, -1].forEach((d) => { const im = new Image(); im.src = g[(st.lb + d + g.length) % g.length]; }); }
@@ -34,6 +53,7 @@ document.body.style.overflow = now ? 'hidden' : '';
 const ov = document.querySelector('.ov');
 if (ov) ov.scrollTop = 0;
 }
+this._rv();
 }
 componentWillUnmount() { document.body.style.overflow = ''; document.removeEventListener('keydown', this._key); document.removeEventListener('touchstart', this._ts); document.removeEventListener('touchend', this._te); }
 renderVals() {
