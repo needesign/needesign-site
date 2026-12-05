@@ -177,6 +177,22 @@ a{color:inherit}a:hover{color:#fff}
 .sgal.side{grid-template-columns:1fr;justify-items:center}
 .sgal.side .gi{width:100%;max-width:420px}
 @media (max-width:900px){.sec.media-left{grid-template-columns:1fr;grid-template-rows:none}.sec.media-left .shead,.sec.media-left .sbody,.sec.media-left .sgal{grid-column:1;grid-row:auto}.sec.media-left .sgal{order:3}.sgal.side .gi{max-width:320px}}
+/* hero limpo (case em história): a capa aparece inteira, o nome desce para junto da abertura */
+.ovhero.clean{height:62vh}
+.ovhero.clean .hc{filter:none}
+.ovhero.clean .hs{background:linear-gradient(to top,#06070B 0%,rgba(6,7,11,0) 28%)}
+.sname{display:flex;align-items:center;gap:20px}
+.sname>div{display:flex;flex-direction:column;gap:8px;min-width:0}
+.sname h2{margin:0;font-size:clamp(40px,6vw,84px);line-height:.95;font-weight:800;color:#fff}
+.slogo{flex:0 0 auto;width:76px;height:76px;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.slogo img{width:100%;height:100%;object-fit:cover;display:block}
+/* marca d'água no fechamento */
+.ov{overflow-x:hidden}
+.sclose{position:relative}
+.sclose ~ div{position:relative;z-index:2}
+.sclose>*:not(.smark){position:relative;z-index:1}
+.smark{position:absolute;z-index:0;right:-8%;top:50%;width:clamp(260px,42vw,560px);transform:translateY(-50%) rotate(-8deg);opacity:.14;pointer-events:none;user-select:none}
+@media (max-width:600px){.sname{gap:14px}.slogo{width:56px;height:56px;border-radius:14px}.smark{right:-30%;opacity:.1}}
 @media (max-width:900px){.sec{grid-template-columns:1fr;gap:20px;padding-top:40px}.shead{position:static}.smeta{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.ssw,.sgal.two,.sgal.mosaic,.snotes{grid-template-columns:1fr}.sbody p{font-size:17px}.smeta{gap:16px}}
 </style>
@@ -253,18 +269,18 @@ a{color:inherit}a:hover{color:#fff}
 <sc-if value="{{hasOpen}}" hint-placeholder-val="{{ false }}">
 <div class="ov" role="dialog" aria-modal="true" aria-label="{{o.name}}">
 <button type="button" class="closebtn" aria-label="Fechar case" onClick="{{close}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button>
-<div class="ovhero">
+<div class="{{heroCls}}">
 <img class="hc" src="{{o.cover}}" alt="">
 <div class="hs" aria-hidden="true"></div>
-<div style="position: absolute; left: 0; right: 0; bottom: 0; max-width: 1280px; margin: 0 auto; padding: 0 24px 40px; display: flex; flex-direction: column; gap: 16px">
+<sc-if value="{{noStory}}" hint-placeholder-val="{{ true }}"><div style="position: absolute; left: 0; right: 0; bottom: 0; max-width: 1280px; margin: 0 auto; padding: 0 24px 40px; display: flex; flex-direction: column; gap: 16px">
 <sc-if value="{{o.hasLogo}}" hint-placeholder-val="{{ true }}"><span class="rise" style="animation-delay: .25s; width: 88px; height: 88px; border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 12px 32px rgba(0,0,0,.4)"><img src="{{o.logo}}" alt="Logo {{o.name}}" style="width: 100%; height: 100%; object-fit: cover; display: block"></span></sc-if>
 <span class="mono rise" style="animation-delay: .32s; font-size: 13px; color: {{accent}}">{{o.num}} · {{o.sub}}</span>
 <h2 class="rise" style="animation-delay: .4s; font-size: clamp(44px, 8vw, 112px); line-height: .92; font-weight: 800; color: #fff">{{o.name}}</h2>
-</div>
+</div></sc-if>
 </div>
 <div class="ovbody" style="max-width: 1280px; margin: 0 auto; padding: 0 24px 120px; display: flex; flex-direction: column; gap: 40px">
 <sc-if value="{{hasStory}}" hint-placeholder-val="{{ false }}">
-<div class="rise slead" style="animation-delay: .5s"><sc-if value="{{story.hasLead}}" hint-placeholder-val="{{ true }}"><p>{{story.lead}}</p></sc-if>
+<div class="rise slead" style="animation-delay: .5s"><div class="sname"><sc-if value="{{o.hasLogo}}" hint-placeholder-val="{{ true }}"><span class="slogo"><img src="{{o.logo}}" alt="Logo {{o.name}}"></span></sc-if><div><span class="mono" style="font-size: 12px; color: {{accent}}">{{o.num}} · {{o.sub}}</span><h2>{{o.name}}</h2></div></div><sc-if value="{{story.hasLead}}" hint-placeholder-val="{{ true }}"><p>{{story.lead}}</p></sc-if>
 <dl class="smeta"><sc-for list="{{story.meta}}" as="mt" hint-placeholder-count="4"><div><dt class="mono">{{mt.k}}</dt><dd>{{mt.v}}</dd></div></sc-for></dl></div>
 <sc-for list="{{story.sections}}" as="sx" hint-placeholder-count="3">
 <section class="{{sx.secCls}}">
@@ -278,7 +294,7 @@ a{color:inherit}a:hover{color:#fff}
 <sc-if value="{{sx.hasImgs}}" hint-placeholder-val="{{ false }}"><div class="{{sx.gridCls}}"><sc-for list="{{sx.imgs}}" as="im" hint-placeholder-count="2"><button type="button" class="{{im.cls}}" onClick="{{im.open}}" aria-label="Ampliar imagem"><img src="{{im.src}}" alt="{{im.alt}}" loading="lazy" decoding="async"></button></sc-for></div></sc-if>
 </section>
 </sc-for>
-<sc-if value="{{story.hasClose}}" hint-placeholder-val="{{ true }}"><section class="sclose"><span class="mono snum" style="color: {{accent}}">{{story.closeTitle}}</span><p>{{story.closeText}}</p><button type="button" class="btn ghost" onClick="{{openAll}}">Ver as imagens em tela cheia</button></section></sc-if>
+<sc-if value="{{story.hasClose}}" hint-placeholder-val="{{ true }}"><section class="sclose"><sc-if value="{{story.hasMark}}" hint-placeholder-val="{{ true }}"><img class="smark" src="{{story.mark}}" alt="" aria-hidden="true"></sc-if><span class="mono snum" style="color: {{accent}}">{{story.closeTitle}}</span><p>{{story.closeText}}</p><button type="button" class="btn ghost" onClick="{{openAll}}">Ver as imagens em tela cheia</button></section></sc-if>
 </sc-if>
 <sc-if value="{{noStory}}" hint-placeholder-val="{{ true }}">
 <div class="rise" style="animation-delay: .5s; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; justify-content: space-between">
