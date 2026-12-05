@@ -121,6 +121,46 @@ a{color:inherit}a:hover{color:#fff}
 .lbcount{bottom:auto;top:28px;left:16px;right:72px;text-align:left}
 }
 @media (prefers-reduced-motion: reduce){.np *,.np *::before{animation:none !important;transition:none !important;opacity:1 !important;clip-path:none !important}}
+
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.28)}
+.btn.ghost:hover{color:#fff;border-color:var(--acc);box-shadow:none}
+/* Case em formato de história */
+.slead{display:flex;flex-direction:column;gap:32px;padding-top:8px}
+.slead p{margin:0;max-width:30ch;font-family:'Unbounded',sans-serif;font-size:clamp(24px,3.2vw,40px);line-height:1.2;font-weight:600;color:#fff;text-wrap:balance}
+.smeta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:0;padding:24px 0;border-top:1px solid rgba(255,255,255,0.12);border-bottom:1px solid rgba(255,255,255,0.12)}
+.smeta div{display:flex;flex-direction:column;gap:8px;min-width:0}
+.smeta dt{font-size:11px;color:#8A90A2}
+.smeta dd{margin:0;font-size:16px;color:#fff;line-height:1.4}
+.sec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 64px;padding-top:56px;border-top:1px solid rgba(255,255,255,0.08)}
+.shead{display:flex;flex-direction:column;gap:14px;align-self:start}
+.snum{font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.stitle{margin:0;font-size:clamp(28px,3.4vw,44px);line-height:1.08;color:#fff;text-wrap:balance}
+.sbody{display:flex;flex-direction:column;gap:20px;min-width:0}
+.sbody p{margin:0;max-width:62ch;font-size:19px;line-height:1.65;color:#D5D8E0}
+.schips{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.schips li{padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.18);font-size:14px;color:#fff}
+.snotes{list-style:none;margin:4px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.snotes li{display:flex;gap:14px;padding:18px;border-radius:18px;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.03);min-width:0}
+.snotes li div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.snotes strong{color:#fff;font-size:16px}
+.snotes span:not(.mono){color:#B7BCCB;font-size:15px;line-height:1.5}
+.ssw,.sgal{grid-column:1/-1}
+.ssw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.swc{display:flex;flex-direction:column;gap:8px;min-width:0}
+.swb{height:clamp(160px,22vw,280px);border-radius:24px;display:flex;align-items:flex-end;padding:20px;margin-bottom:8px}
+.swb span{font-size:14px;color:#fff;background:rgba(0,0,0,.25);padding:6px 10px;border-radius:999px}
+.swc strong{font-family:'Unbounded',sans-serif;font-size:22px;color:#fff}
+.swr{font-size:15px;color:#fff}
+.swc p{margin:0;font-size:16px;line-height:1.55;color:#B7BCCB}
+.sgal{display:grid;gap:16px}
+.sgal.one{grid-template-columns:1fr}
+.sgal.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sgal.mosaic{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sgal.mosaic .gi:first-child{grid-column:1/-1}
+.sclose{display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding:56px 0 8px;border-top:1px solid rgba(255,255,255,0.08)}
+.sclose p{margin:0;max-width:34ch;font-family:'Unbounded',sans-serif;font-size:clamp(22px,2.8vw,34px);line-height:1.25;color:#fff;text-wrap:balance}
+@media (max-width:900px){.sec{grid-template-columns:1fr;gap:20px;padding-top:40px}.shead{position:static}.smeta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.ssw,.sgal.two,.sgal.mosaic,.snotes{grid-template-columns:1fr}.sbody p{font-size:17px}.smeta{gap:16px}}
 </style>
 <script src="/js/site.js?v=202611081203" defer></script>
 <script src="/js/morphdom.min.js?v=202611081203" defer></script>
@@ -205,6 +245,24 @@ a{color:inherit}a:hover{color:#fff}
 </div>
 </div>
 <div class="ovbody" style="max-width: 1280px; margin: 0 auto; padding: 0 24px 120px; display: flex; flex-direction: column; gap: 40px">
+<sc-if value="{{hasStory}}" hint-placeholder-val="{{ false }}">
+<div class="rise slead" style="animation-delay: .5s"><sc-if value="{{story.hasLead}}" hint-placeholder-val="{{ true }}"><p>{{story.lead}}</p></sc-if>
+<dl class="smeta"><sc-for list="{{story.meta}}" as="mt" hint-placeholder-count="4"><div><dt class="mono">{{mt.k}}</dt><dd>{{mt.v}}</dd></div></sc-for></dl></div>
+<sc-for list="{{story.sections}}" as="sx" hint-placeholder-count="3">
+<section class="sec">
+<div class="shead"><span class="mono snum" style="color: {{accent}}">{{sx.num}} — {{sx.kicker}}</span><h3 class="stitle">{{sx.title}}</h3></div>
+<div class="sbody">
+<sc-for list="{{sx.text}}" as="tx" hint-placeholder-count="2"><p>{{tx}}</p></sc-for>
+<sc-if value="{{sx.hasChips}}" hint-placeholder-val="{{ false }}"><ul class="schips" aria-label="Atributos"><sc-for list="{{sx.chips}}" as="ch" hint-placeholder-count="6"><li>{{ch}}</li></sc-for></ul></sc-if>
+<sc-if value="{{sx.hasNotes}}" hint-placeholder-val="{{ false }}"><ol class="snotes"><sc-for list="{{sx.notes}}" as="nt" hint-placeholder-count="4"><li><span class="mono" style="color: {{accent}}">{{nt.n}}</span><div><strong>{{nt.t}}</strong><span>{{nt.d}}</span></div></li></sc-for></ol></sc-if>
+</div>
+<sc-if value="{{sx.hasSw}}" hint-placeholder-val="{{ false }}"><div class="ssw"><sc-for list="{{sx.sw}}" as="w" hint-placeholder-count="2"><div class="swc"><div class="swb" style="{{w.style}}"><span class="mono">{{w.hex}}</span></div><strong>{{w.name}}</strong><span class="swr">{{w.role}}</span><p>{{w.text}}</p></div></sc-for></div></sc-if>
+<sc-if value="{{sx.hasImgs}}" hint-placeholder-val="{{ false }}"><div class="{{sx.gridCls}}"><sc-for list="{{sx.imgs}}" as="im" hint-placeholder-count="2"><button type="button" class="gi" onClick="{{im.open}}" aria-label="Ampliar imagem"><img src="{{im.src}}" alt="{{im.alt}}" loading="lazy" decoding="async"></button></sc-for></div></sc-if>
+</section>
+</sc-for>
+<sc-if value="{{story.hasClose}}" hint-placeholder-val="{{ true }}"><section class="sclose"><span class="mono snum" style="color: {{accent}}">{{story.closeTitle}}</span><p>{{story.closeText}}</p><button type="button" class="btn ghost" onClick="{{openAll}}">Ver todas as {{o.count}} peças do projeto</button></section></sc-if>
+</sc-if>
+<sc-if value="{{noStory}}" hint-placeholder-val="{{ true }}">
 <div class="rise" style="animation-delay: .5s; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; justify-content: space-between">
 <div style="flex: 1 1 420px; max-width: 720px; display: flex; flex-direction: column; gap: 18px">
 <sc-for list="{{o.paras}}" as="pp" hint-placeholder-count="3"><p style="margin: 0; font-size: 19px; line-height: 1.65; color: #D5D8E0">{{pp}}</p></sc-for>
@@ -223,6 +281,7 @@ a{color:inherit}a:hover{color:#fff}
 <div class="gal">
 <sc-for list="{{o.gallery}}" as="g" hint-placeholder-count="4"><button type="button" class="gi" onClick="{{g.open}}" aria-label="Ampliar imagem {{g.n}} de {{o.count}}"><img src="{{g.src}}" alt="{{g.alt}}" loading="lazy" decoding="async"></button></sc-for>
 </div>
+</sc-if>
 <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
 <button type="button" class="nextcase" onClick="{{openNext}}" style="flex: 1 1 360px">
 <span style="display: flex; flex-direction: column; gap: 6px"><span class="mono" style="font-size: 11px; color: #8A90A2">Próximo case</span><span style="font-family: 'Unbounded', sans-serif; font-size: 26px; font-weight: 700">{{nextName}}</span></span>
