@@ -188,11 +188,11 @@ a{color:inherit}a:hover{color:#fff}
 .slogo img{width:100%;height:100%;object-fit:cover;display:block}
 /* marca d'água no fechamento */
 .ov{overflow-x:hidden}
-.sclose{position:relative}
-.sclose ~ div{position:relative;z-index:2}
-.sclose>*:not(.smark){position:relative;z-index:1}
-.smark{position:absolute;z-index:0;right:-8%;top:50%;width:clamp(260px,42vw,560px);transform:translateY(-50%) rotate(-8deg);opacity:.14;pointer-events:none;user-select:none}
-@media (max-width:600px){.sname{gap:14px}.slogo{width:56px;height:56px;border-radius:14px}.smark{right:-30%;opacity:.1}}
+/* marca d'água: fica no fundo, numa área só dela, sem passar por cima de nada */
+.sclose{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:48px;row-gap:20px;align-items:start;align-content:center;overflow:hidden}
+.sclose>*:not(.smark){grid-column:1;justify-self:start}
+.smark{grid-column:2;grid-row:1/span 3;align-self:center;justify-self:end;width:100%;max-width:380px;max-height:340px;object-fit:contain;opacity:.07;filter:brightness(0) invert(1);pointer-events:none;user-select:none}
+@media (max-width:600px){.sname{gap:14px}.slogo{width:56px;height:56px;border-radius:14px}}
 /* apresentação da fonte (type specimen) */
 @font-face{font-family:'Momcake';src:url('/fonts/momcake/momcake-bold.woff2') format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:'Momcake';src:url('/fonts/momcake/momcake-thin.woff2') format('woff2');font-weight:200;font-display:swap}
@@ -242,9 +242,10 @@ a{color:inherit}a:hover{color:#fff}
 .rv-on .stype[data-rv].is-in .stset p:nth-child(3){transition-delay:.8s}
 .rv-on .stype[data-rv].is-in .stset p:nth-child(4){transition-delay:.9s}
 .rv-on .sclose[data-rv]{transform:none}
-.smark{transform:translateY(calc(-50% + (var(--mp,.5) - .5) * -120px)) rotate(calc(-14deg + var(--mp,.5) * 12deg))}
-.smark.straight{right:-10%;transform:translateY(calc(-50% + (var(--mp,.5) - .5) * -120px))}
-@media (prefers-reduced-motion:reduce){.rv-on [data-rv],.rv-on [data-rv] *{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}.smark{transform:translateY(-50%) rotate(-8deg)}.smark.straight{transform:translateY(-50%)}}
+.smark{transform:translateY(calc((var(--mp,.5) - .5) * -40px)) rotate(calc(-14deg + var(--mp,.5) * 12deg))}
+.smark.straight{transform:translateY(calc((var(--mp,.5) - .5) * -40px))}
+@media (max-width:700px){.sclose{grid-template-columns:1fr}.smark{grid-column:1;grid-row:auto;order:9;justify-self:end;width:50%;max-height:200px;margin-top:-8px}}
+@media (prefers-reduced-motion:reduce){.rv-on [data-rv],.rv-on [data-rv] *{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}.smark{transform:rotate(-8deg)}.smark.straight{transform:none}}
 .gi.fill img{aspect-ratio:4/3;object-fit:cover}
 .gi.tall img{aspect-ratio:4/5;object-fit:cover;object-position:50% 55%}
 @media (max-width:900px){.sec{grid-template-columns:1fr;gap:20px;padding-top:40px}.shead{position:static}.smeta{grid-template-columns:repeat(2,minmax(0,1fr))}}
