@@ -204,6 +204,7 @@ a{color:inherit}a:hover{color:#fff}
 @font-face{font-family:'NE Montserrat';src:url('/fonts/montserrat/montserrat-latin-800-normal.woff2') format('woff2');font-weight:800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'NE Montserrat';src:url('/fonts/montserrat/montserrat-latin-ext-800-normal.woff2') format('woff2');font-weight:800;font-display:swap;unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'NE Edensor';src:url('/fonts/edensor/edensor.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'NE Aletheia';src:url('/fonts/aletheia/aletheia.woff2') format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'NE Luxia';src:url('/fonts/luxia/luxia-regular.woff2') format('woff2');font-weight:400;font-display:swap}
 .stype{grid-column:1/-1;display:flex;flex-direction:column;gap:clamp(28px,4vw,48px);padding:clamp(24px,5vw,64px);border-radius:28px;background:#EEECE7;color:#969184;overflow:hidden}
 .sthead{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;padding-bottom:20px;border-bottom:1px solid rgba(150,145,132,.35)}
@@ -263,7 +264,7 @@ a{color:inherit}a:hover{color:#fff}
 <script src="/js/site.js?v=202611081203" defer></script>
 <script src="/js/morphdom.min.js?v=202611081203" defer></script>
 <script src="/js/dc.js?v=202611081203" defer></script>
-<script src="/js/pages/portfolio.js?v=202612060000" defer></script>
+<script src="/js/pages/portfolio.js?v=202612061000" defer></script>
 </head>
 <body>
 <template id="dc-template">
@@ -355,7 +356,7 @@ a{color:inherit}a:hover{color:#fff}
 <sc-if value="{{sx.hasNotes}}" hint-placeholder-val="{{ false }}"><ol class="snotes"><sc-for list="{{sx.notes}}" as="nt" hint-placeholder-count="4"><li><span class="mono" style="color: {{accent}}">{{nt.n}}</span><div><strong>{{nt.t}}</strong><span>{{nt.d}}</span></div></li></sc-for></ol></sc-if>
 </div>
 <sc-if value="{{sx.hasSw}}" hint-placeholder-val="{{ false }}"><div class="ssw"><sc-for list="{{sx.sw}}" as="w" hint-placeholder-count="2"><div class="swc" data-rv><div class="swb" style="{{w.style}}"><span class="mono">{{w.hex}}</span></div><strong>{{w.name}}</strong><span class="swr">{{w.role}}</span><p>{{w.text}}</p></div></sc-for></div></sc-if>
-<sc-if value="{{sx.hasType}}" hint-placeholder-val="{{ false }}"><div class="stype" data-rv style="{{sx.type.style}}"><div class="sthead"><span class="stname" style="{{sx.type.nameStyle}}">{{sx.type.name}}</span><span class="mono stby">Tipografia · {{sx.type.by}}</span></div><div class="stws"><sc-for list="{{sx.type.weights}}" as="tw" hint-placeholder-count="2"><div class="stw"><span class="staa" style="{{tw.style}}">{{tw.glyph}}</span><div class="stwl"><strong>{{tw.w}}</strong><span class="mono">{{tw.lab}}</span></div><span class="stuse" style="{{tw.style}}">{{tw.use}}</span></div></sc-for></div><div class="stset"><sc-for list="{{sx.type.sets}}" as="ts" hint-placeholder-count="3"><p style="{{ts.style}}">{{ts.t}}</p></sc-for></div></div></sc-if>
+<sc-if value="{{sx.hasType}}" hint-placeholder-val="{{ false }}"><div class="stype" data-rv style="{{sx.type.style}}"><div class="sthead"><span class="stname" style="{{sx.type.nameStyle}}">{{sx.type.name}}</span><span class="mono stby">Tipografia · {{sx.type.by}}</span></div><div class="stws"><sc-for list="{{sx.type.weights}}" as="tw" hint-placeholder-count="2"><div class="stw"><span class="staa" style="{{tw.aaStyle}}">{{tw.glyph}}</span><div class="stwl"><strong>{{tw.w}}</strong><span class="mono">{{tw.lab}}</span></div><span class="stuse" style="{{tw.style}}">{{tw.use}}</span></div></sc-for></div><div class="stset"><sc-for list="{{sx.type.sets}}" as="ts" hint-placeholder-count="3"><p style="{{ts.style}}">{{ts.t}}</p></sc-for></div></div></sc-if>
 <sc-if value="{{sx.hasImgs}}" hint-placeholder-val="{{ false }}"><div class="{{sx.gridCls}}"><sc-for list="{{sx.imgs}}" as="im" hint-placeholder-count="2"><button type="button" class="{{im.cls}}" data-rv onClick="{{im.open}}" aria-label="Ampliar imagem"><img src="{{im.src}}" alt="{{im.alt}}" loading="lazy" decoding="async"></button></sc-for></div></sc-if>
 </section>
 </sc-for>
