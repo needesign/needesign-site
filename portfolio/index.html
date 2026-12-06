@@ -167,6 +167,8 @@ a{color:inherit}a:hover{color:#fff}
 .gi.plain{background:#fff;border:0;display:flex;align-items:center;justify-content:center;padding:clamp(24px,5vw,64px)}
 .gi.plain img{max-width:640px;margin:0 auto}
 .sgal.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sgal.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:700px){.sgal.four{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 .gi.card{border:0;border-radius:22px}
 @media (max-width:600px){.sgal.circles{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.sgal.three{grid-template-columns:1fr 1fr 1fr;gap:8px}.gi.card{border-radius:12px}}
 /* imagem à esquerda, texto ao lado */
@@ -261,7 +263,7 @@ a{color:inherit}a:hover{color:#fff}
 <script src="/js/site.js?v=202611081203" defer></script>
 <script src="/js/morphdom.min.js?v=202611081203" defer></script>
 <script src="/js/dc.js?v=202611081203" defer></script>
-<script src="/js/pages/portfolio.js?v=202612052340" defer></script>
+<script src="/js/pages/portfolio.js?v=202612060000" defer></script>
 </head>
 <body>
 <template id="dc-template">
